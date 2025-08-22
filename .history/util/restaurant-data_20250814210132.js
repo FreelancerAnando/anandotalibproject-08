@@ -1,0 +1,17 @@
+const filePath = require('path');
+  const filePath = path.join(__dirname, 'data', 'restaurants.json');
+
+function getStoredRestaurants() {
+    const filePath = path.join(__dirname, 'data', 'restaurants.json');
+  
+    const fileData = fs.readFileSync(filePath);
+    const storedRestaurants = JSON.parse(fileData);
+
+    return storedRestaurants;
+  }
+
+function storedRestaurants(restaurants) {
+    const filePath = path.join(__dirname, 'data', 'restaurants.json');
+  
+    fs.writeFileSync(filePath, JSON.stringify(restaurants));
+  }
