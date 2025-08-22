@@ -1,5 +1,6 @@
 const express = require("express");
-const resData = require("../util/restaurant-data");
+// const resData = require("../util/restaurant-data");
+const memoryData = require("../util/memory-data"); // Use memory storage
 const uuid = require("uuid");
 
 const router = express.Router();
@@ -19,7 +20,8 @@ router.get("/restaurants", function (req, res) {
   if (order !== "asc" && order !== "desc") {
     order = "asc"; // Default order
   }
-  const storedRestaurants = resData.getStoredRestaurants();
+  // const storedRestaurants = resData.getStoredRestaurants();
+  const storedRestaurants = memoryData.getStoredRestaurants(); // Use memory storage
 
   storedRestaurants.sort(function (resA, resB) {
     if (
@@ -42,7 +44,8 @@ router.get("/restaurants", function (req, res) {
 
 router.get("/restaurants/:id", function (req, res) {
   const restaurantId = req.params.id;
-  const storedRestaurants = resData.getStoredRestaurants();
+  // const storedRestaurants = resData.getStoredRestaurants();
+  const storedRestaurants = memoryData.getStoredRestaurants();
 
   for (const restaurant of storedRestaurants) {
     if (restaurant.id === restaurantId) {
@@ -61,10 +64,12 @@ router.get("/recommend", function (req, res) {
 router.post("/recommend", function (req, res) {
   const restaurant = req.body;
   restaurant.id = uuid.v4();
-  const restaurants = resData.getStoredRestaurants();
+  // const restaurants = resData.getStoredRestaurants();
+  const restaurants = memoryData.getStoredRestaurants();
 
   restaurants.push(restaurant);
-  resData.storedRestaurants(restaurants);
+  // resData.storedRestaurants(restaurants);
+  memoryData.storedRestaurants(restaurants);
   res.redirect("/confirm");
 });
 
